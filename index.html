@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Uswa Khan – DevOps Engineer</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0a0a0f;--surface:#111118;--card:#16161f;--border:#1e1e2e;
+  --text:#f0f0f5;--muted:#8888aa;--accent:#6366f1;--accent2:#a78bfa;
+  --green:#10b981;--blue:#3b82f6;--pink:#ec4899;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--accent);border-radius:999px}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:1rem 2.5rem;display:flex;justify-content:space-between;align-items:center;background:rgba(10,10,15,0.85);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+.logo{font-weight:800;font-size:1.05rem;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.nav-links a{text-decoration:none;color:var(--muted);font-size:0.88rem;margin-left:2rem;transition:color .2s}
+.nav-links a:hover{color:var(--text)}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:7rem 2rem 4rem;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(99,102,241,.18) 0%,transparent 70%);pointer-events:none}
+.hero-badge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(99,102,241,.12);border:1px solid rgba(99,102,241,.3);color:var(--accent2);font-size:.75rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:.4rem 1rem;border-radius:999px;margin-bottom:2rem}
+.pulse{width:7px;height:7px;background:var(--green);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.4)}}
+.hero h1{font-size:clamp(2.4rem,7vw,4rem);font-weight:900;letter-spacing:-2px;line-height:1.1;margin-bottom:1.2rem}
+.hero h1 .name{background:linear-gradient(135deg,#fff 30%,var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero h1 .role{background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero-sub{color:var(--muted);font-size:1.05rem;max-width:520px;margin:0 auto 2.5rem}
+.hero-btns{display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap;margin-bottom:3rem}
+.btn{padding:.7rem 1.6rem;border-radius:10px;font-size:.9rem;font-weight:700;cursor:pointer;text-decoration:none;transition:all .2s;border:none;display:inline-flex;align-items:center;gap:.5rem}
+.btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;box-shadow:0 4px 20px rgba(99,102,241,.35)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(99,102,241,.45)}
+.btn-outline{background:transparent;color:var(--text);border:1.5px solid var(--border)}
+.btn-outline:hover{border-color:var(--accent);color:var(--accent2)}
+.hero-stats{display:flex;gap:2.5rem;justify-content:center;flex-wrap:wrap}
+.stat{text-align:center}
+.stat-num{font-size:1.6rem;font-weight:900;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.stat-label{font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+
+/* SECTIONS */
+section{max-width:1000px;margin:0 auto;padding:5rem 2rem}
+.sec-eyebrow{font-size:.72rem;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:.4rem}
+.sec-title{font-size:clamp(1.6rem,4vw,2.2rem);font-weight:900;letter-spacing:-1px;margin-bottom:.5rem}
+.sec-desc{color:var(--muted);font-size:.95rem;margin-bottom:2.5rem}
+.divider{border:none;border-top:1px solid var(--border)}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:start}
+@media(max-width:640px){.about-grid{grid-template-columns:1fr}}
+.about-text p{color:var(--muted);font-size:.95rem;margin-bottom:1rem;line-height:1.8}
+.info-list{display:flex;flex-direction:column;gap:.75rem}
+.info-item{display:flex;align-items:center;gap:.75rem;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:.75rem 1rem;font-size:.88rem}
+.info-item .icon{font-size:1.1rem}
+.info-item .label{color:var(--muted);font-size:.75rem}
+.info-item .val{font-weight:600}
+
+/* EXPERIENCE */
+.exp-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.75rem;margin-bottom:1.25rem;position:relative;overflow:hidden}
+.exp-card::before{content:'';position:absolute;top:0;left:0;width:4px;height:100%;background:linear-gradient(to bottom,var(--accent),var(--accent2))}
+.exp-top{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:.5rem;margin-bottom:.75rem}
+.exp-role{font-size:1.05rem;font-weight:800}
+.exp-company{color:var(--accent2);font-size:.88rem;font-weight:600;margin-top:.2rem}
+.exp-period{font-size:.78rem;color:var(--muted);background:var(--border);padding:.25rem .7rem;border-radius:999px;white-space:nowrap}
+.exp-list{list-style:none;display:flex;flex-direction:column;gap:.5rem}
+.exp-list li{font-size:.88rem;color:var(--muted);padding-left:1.2rem;position:relative;line-height:1.6}
+.exp-list li::before{content:'→';position:absolute;left:0;color:var(--accent);font-size:.8rem}
+
+/* PROJECTS */
+.proj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.25rem}
+.proj-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.5rem;transition:all .25s;position:relative;overflow:hidden}
+.proj-card::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(99,102,241,.06),transparent);opacity:0;transition:opacity .25s}
+.proj-card:hover{border-color:rgba(99,102,241,.4);transform:translateY(-4px);box-shadow:0 12px 32px rgba(0,0,0,.4)}
+.proj-card:hover::after{opacity:1}
+.proj-icon{width:42px;height:42px;border-radius:10px;background:rgba(99,102,241,.15);border:1px solid rgba(99,102,241,.25);display:flex;align-items:center;justify-content:center;font-size:1.2rem;margin-bottom:1rem}
+.proj-card h3{font-size:.98rem;font-weight:800;margin-bottom:.4rem}
+.proj-card p{font-size:.83rem;color:var(--muted);margin-bottom:1rem;line-height:1.6}
+.tags{display:flex;flex-wrap:wrap;gap:.35rem}
+.tag{font-size:.7rem;font-weight:700;padding:.2rem .6rem;border-radius:999px;background:rgba(99,102,241,.12);color:var(--accent2);border:1px solid rgba(99,102,241,.2)}
+
+/* SKILLS */
+.cloud-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:2rem}
+@media(max-width:500px){.cloud-grid{grid-template-columns:1fr 1fr}}
+.cloud-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.25rem;text-align:center;transition:all .2s}
+.cloud-card:hover{border-color:rgba(99,102,241,.4);transform:translateY(-3px)}
+.cloud-card .cloud-icon{font-size:1.8rem;margin-bottom:.5rem}
+.cloud-card .cloud-name{font-size:.85rem;font-weight:700}
+.cloud-card .cloud-sub{font-size:.72rem;color:var(--muted)}
+.skills-grid{display:flex;flex-wrap:wrap;gap:.5rem}
+.skill-chip{background:var(--card);border:1px solid var(--border);color:var(--text);font-size:.8rem;font-weight:600;padding:.35rem .9rem;border-radius:8px;transition:all .2s}
+.skill-chip:hover{border-color:var(--accent);color:var(--accent2)}
+
+/* CONTACT */
+.contact-box{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:3rem;text-align:center;position:relative;overflow:hidden}
+.contact-box::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 60% at 50% 0%,rgba(99,102,241,.12),transparent);pointer-events:none}
+.contact-box h3{font-size:1.6rem;font-weight:900;margin-bottom:.5rem}
+.contact-box p{color:var(--muted);margin-bottom:2rem}
+.contact-links{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap}
+.contact-link{display:inline-flex;align-items:center;gap:.5rem;text-decoration:none;color:var(--muted);background:var(--bg);border:1px solid var(--border);padding:.6rem 1.2rem;border-radius:10px;font-size:.85rem;font-weight:600;transition:all .2s}
+.contact-link:hover{border-color:var(--accent);color:var(--accent2)}
+
+/* FOOTER */
+footer{text-align:center;padding:2rem;border-top:1px solid var(--border);color:var(--muted);font-size:.82rem}
+footer span{color:var(--accent2);font-weight:700}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">UK.</div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge"><span class="pulse"></span> Open to Opportunities</div>
+  <h1><span class="name">Uswa Khan</span><br/><span class="role">DevOps &amp; Cloud Engineer</span></h1>
+  <p class="hero-sub">Building reliable infrastructure, automating deployments, and enabling scalable cloud-native systems across AWS, Azure &amp; GCP.</p>
+  <div class="hero-btns">
+    <a href="#projects" class="btn btn-primary">🚀 View My Work</a>
+    <a href="https://www.linkedin.com/in/uswa-khan-5a0343330/" target="_blank" class="btn btn-outline">💼 LinkedIn</a>
+    <a href="mailto:uswa48850@gmail.com" class="btn btn-outline">✉️ Email Me</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num">3+</div><div class="stat-label">Cloud Platforms</div></div>
+    <div class="stat"><div class="stat-num">2</div><div class="stat-label">Roles Held</div></div>
+    <div class="stat"><div class="stat-num">10+</div><div class="stat-label">DevOps Tools</div></div>
+    <div class="stat"><div class="stat-num">B.Sc.</div><div class="stat-label">Computer Science</div></div>
+  </div>
+</div>
+
+<hr class="divider"/>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="sec-eyebrow">Who I Am</div>
+  <div class="sec-title">About Me</div>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>I'm a passionate and self-driven Computer Science student at <strong>Government College Women University Faisalabad (GCWUF)</strong> with hands-on experience in Microsoft Azure, AWS, GCP, and a wide range of DevOps tools.</p>
+      <p>I have practical knowledge in setting up CI/CD pipelines, managing cloud infrastructure, and working with tools like Docker, Ansible, Jenkins, Bitbucket, and GitHub. With a strong interest in automation and cloud-native solutions, I continuously strive to enhance my technical skill set.</p>
+      <p>I enjoy solving real-world problems, contributing to innovative projects, and building efficient, scalable systems that make an impact.</p>
+    </div>
+    <div class="info-list">
+      <div class="info-item"><span class="icon">📍</span><div><div class="label">Location</div><div class="val">Faisalabad, Pakistan</div></div></div>
+      <div class="info-item"><span class="icon">🎓</span><div><div class="label">Education</div><div class="val">B.Sc. Computer Science – GCWUF</div></div></div>
+      <div class="info-item"><span class="icon">📧</span><div><div class="label">Email</div><div class="val">uswa48850@gmail.com</div></div></div>
+      <div class="info-item"><span class="icon">📱</span><div><div class="label">Phone</div><div class="val">(+92) 324 335 8017</div></div></div>
+      <div class="info-item"><span class="icon">🌐</span><div><div class="label">Languages</div><div class="val">Urdu (Native) · English (B2)</div></div></div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="sec-eyebrow">Career</div>
+  <div class="sec-title">Work Experience</div>
+  <div class="sec-desc">Roles I've held building and managing cloud & DevOps infrastructure.</div>
+
+  <div class="exp-card">
+    <div class="exp-top">
+      <div>
+        <div class="exp-role">DevOps Engineer</div>
+        <div class="exp-company">Genius Mind Zone (GMZ) — Full-time</div>
+      </div>
+      <div class="exp-period">Oct 2025 – Present</div>
+    </div>
+    <ul class="exp-list">
+      <li>Currently working as a full-time DevOps Engineer, managing CI/CD pipelines and cloud infrastructure.</li>
+      <li>Applying DevOps best practices to streamline software delivery and improve system reliability.</li>
+    </ul>
+  </div>
+
+  <div class="exp-card">
+    <div class="exp-top">
+      <div>
+        <div class="exp-role">DevOps Engineer</div>
+        <div class="exp-company">TECH-HUB Innovation Center — Faisalabad, Pakistan</div>
+      </div>
+      <div class="exp-period">Previous</div>
+    </div>
+    <ul class="exp-list">
+      <li>Set up and managed CI/CD pipelines using Bitbucket, GitHub Actions, and Azure DevOps.</li>
+      <li>Containerized applications with Docker and managed multi-container deployments.</li>
+      <li>Used Ansible and Chef for automated configuration management across environments.</li>
+      <li>Monitored infrastructure health using Nagios with custom alerts for high system uptime.</li>
+      <li>Managed Git and GitHub for version control, collaboration, and source code management.</li>
+      <li>Wrote automation scripts using YAML, Bash, and PowerShell for provisioning and configuration.</li>
+    </ul>
+  </div>
+
+  <div class="exp-card">
+    <div class="exp-top">
+      <div>
+        <div class="exp-role">Cloud Engineer</div>
+        <div class="exp-company">TECH-HUB Innovation Center — Faisalabad, Pakistan</div>
+      </div>
+      <div class="exp-period">Previous</div>
+    </div>
+    <ul class="exp-list">
+      <li>Worked with Microsoft Azure services including Azure VMs, Azure Storage, and Azure App Services.</li>
+      <li>Built and managed CI/CD pipelines using Azure DevOps.</li>
+      <li>Implemented IaC and configuration management for reliable, repeatable delivery pipelines.</li>
+      <li>Applied DevOps best practices to improve deployment speed and system reliability.</li>
+    </ul>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="sec-eyebrow">Work</div>
+  <div class="sec-title">Projects</div>
+  <div class="sec-desc">Hands-on DevOps and cloud infrastructure projects.</div>
+  <div class="proj-grid">
+
+    <div class="proj-card">
+      <div class="proj-icon">⚙️</div>
+      <h3>CI/CD Pipeline Automation</h3>
+      <p>Designed end-to-end CI/CD pipelines using Bitbucket Pipelines and GitHub Actions, reducing deployment time significantly across environments.</p>
+      <div class="tags"><span class="tag">Bitbucket</span><span class="tag">GitHub Actions</span><span class="tag">Azure DevOps</span><span class="tag">Docker</span></div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-icon">🏗️</div>
+      <h3>Infrastructure as Code</h3>
+      <p>Automated cloud infrastructure provisioning using Terraform and Ansible across AWS, Azure, and GCP — reducing manual setup errors drastically.</p>
+      <div class="tags"><span class="tag">Terraform</span><span class="tag">Ansible</span><span class="tag">AWS</span><span class="tag">Azure</span><span class="tag">GCP</span></div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-icon">📊</div>
+      <h3>Observability & Monitoring Stack</h3>
+      <p>Set up full observability using New Relic for APM, BetterStack for uptime monitoring and incident alerts, and Axiom for log management.</p>
+      <div class="tags"><span class="tag">New Relic</span><span class="tag">BetterStack</span><span class="tag">Axiom</span></div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-icon">🐳</div>
+      <h3>Docker Containerization</h3>
+      <p>Containerized multiple applications and built optimized Docker images for consistent deployments across dev, staging, and production environments.</p>
+      <div class="tags"><span class="tag">Docker</span><span class="tag">Docker Compose</span><span class="tag">Linux</span></div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-icon">🔒</div>
+      <h3>Secrets & Config Management</h3>
+      <p>Implemented secure secrets injection for containerized apps and managed environment configurations using Ansible and Chef across multiple environments.</p>
+      <div class="tags"><span class="tag">Ansible</span><span class="tag">Chef</span><span class="tag">YAML</span><span class="tag">Security</span></div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-icon">🐧</div>
+      <h3>Linux Server Hardening</h3>
+      <p>Applied Linux security best practices including firewall rules, SSH hardening, and audit logging. Wrote Bash and PowerShell automation scripts.</p>
+      <div class="tags"><span class="tag">Linux</span><span class="tag">Bash</span><span class="tag">PowerShell</span><span class="tag">Nagios</span></div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="sec-eyebrow">Expertise</div>
+  <div class="sec-title">Skills & Platforms</div>
+  <div class="sec-desc">Cloud platforms and DevOps tools I work with.</div>
+
+  <div class="cloud-grid">
+    <div class="cloud-card"><div class="cloud-icon">☁️</div><div class="cloud-name">Microsoft Azure</div><div class="cloud-sub">VMs · DevOps · App Services</div></div>
+    <div class="cloud-card"><div class="cloud-icon">🟠</div><div class="cloud-name">Amazon AWS</div><div class="cloud-sub">EC2 · S3 · IAM</div></div>
+    <div class="cloud-card"><div class="cloud-icon">🔵</div><div class="cloud-name">Google Cloud</div><div class="cloud-sub">GCE · GCS · GKE</div></div>
+  </div>
+
+  <div class="skills-grid">
+    <span class="skill-chip">Docker</span>
+    <span class="skill-chip">Kubernetes</span>
+    <span class="skill-chip">Ansible</span>
+    <span class="skill-chip">Chef</span>
+    <span class="skill-chip">Jenkins</span>
+    <span class="skill-chip">Bitbucket Pipelines</span>
+    <span class="skill-chip">GitHub Actions</span>
+    <span class="skill-chip">Azure DevOps</span>
+    <span class="skill-chip">Terraform</span>
+    <span class="skill-chip">Linux</span>
+    <span class="skill-chip">Bash</span>
+    <span class="skill-chip">PowerShell</span>
+    <span class="skill-chip">YAML</span>
+    <span class="skill-chip">Python</span>
+    <span class="skill-chip">Git / GitHub</span>
+    <span class="skill-chip">Maven</span>
+    <span class="skill-chip">Nagios</span>
+    <span class="skill-chip">New Relic</span>
+    <span class="skill-chip">BetterStack</span>
+    <span class="skill-chip">Axiom</span>
+    <span class="skill-chip">CI/CD Pipelines</span>
+    <span class="skill-chip">IaC</span>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-box">
+    <div class="sec-eyebrow" style="margin-bottom:.4rem">Let's Connect</div>
+    <h3>Get In Touch</h3>
+    <p>Open to DevOps, Cloud Engineering roles and freelance opportunities.</p>
+    <div class="contact-links">
+      <a href="mailto:uswa48850@gmail.com" class="contact-link">✉️ uswa48850@gmail.com</a>
+      <a href="https://www.linkedin.com/in/uswa-khan-5a0343330/" target="_blank" class="contact-link">💼 LinkedIn</a>
+      <a href="tel:+923243358017" class="contact-link">📱 +92 324 335 8017</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Designed &amp; built by <span>Uswa Khan</span> · DevOps &amp; Cloud Engineer · Faisalabad, Pakistan
+</footer>
+
+</body>
+</html>
